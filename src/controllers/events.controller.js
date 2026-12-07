@@ -1,19 +1,19 @@
 import { sendEmail } from "../services/sendEmail.js";
 
 export const processEvent = async (req, res) => {
-     //1. Check the Pub/Sub envelope
+    //1. Check the Pub/Sub envelope
     const { message } = req.body || {};
 
-        if(!message || !message.data || typeof message.data !== "string"){
-            return res.status(400).json({
-                success: false,
-                message: "Invalid Pub/Sub payload: message.data is required"
-            });
-        }
+    if (!message || !message.data || typeof message.data !== "string") {
+        return res.status(400).json({
+            success: false,
+            message: "Invalid Pub/Sub payload: message.data is required"
+        });
+    }
 
     //2. Decode Base64 and parse JSON
-    let payload; 
-    
+    let payload;
+
     try {
 
         const decodedString = Buffer.from(message.data, "base64").toString("utf-8");
@@ -32,7 +32,7 @@ export const processEvent = async (req, res) => {
 
     const { to, subject, text, html } = payload || {};
 
-    if(!to || !subject || (!text && !html)){
+    if (!to || !subject || (!text && !html)) {
         return res.status(400).json({
             success: false,
             message: "Missing required email fields"
@@ -41,7 +41,7 @@ export const processEvent = async (req, res) => {
 
     //4. send email => 200(success), 503(nack/retry)
     try {
-        const result = await sendEmail({ to, subject, text, html});
+        const result = await sendEmail({ to, subject, text, html });
 
         console.log(`[PubSub] Email sent | messageId = ${message.messageId || "n/a"} | emailId = ${result.id}`);
 
