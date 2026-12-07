@@ -8,8 +8,8 @@ export const sendEmail = async ({ to, subject, text, html }) => {
             throw new Error("RESEND_API_KEY is missing in env");
         }
 
-        if(!to || !subject || (!text && !html)){
-           throw new Error("Missing required fields: All fields are required!")
+        if (!to || !subject || (!text && !html)) {
+            throw new Error("Missing required fields: All fields are required!")
         }
 
         const resend = new Resend(resendApiKey)
@@ -22,7 +22,7 @@ export const sendEmail = async ({ to, subject, text, html }) => {
             html,
         });
 
-        if(error) {
+        if (error) {
             throw new Error(error.message);
         }
 
