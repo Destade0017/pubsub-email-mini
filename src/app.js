@@ -1,5 +1,5 @@
 import express from "express";
-import router from "./routes/events.routes.js";
+import eventsRouter from "./routes/events.routes.js";
 
 const app = express();
 
@@ -20,6 +20,6 @@ app.get("/health", (req, res) => {
     })
 })
 
-app.use("/api/internal/events", router);
+app.use("/internal/events", eventsRouter);
 
 export default app;
